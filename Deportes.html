@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección Guiada: Los Deportes (Español B - Grado 7)</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .lesson-container {
+            background-color: white;
+            padding: 20px 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        h1, h2 {
+            color: var(--primary-color);
+        }
+        
+        h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        
+        h2 {
+           font-size: 1.5em;
+        }
+
+        .step-subtitle {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .matching-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background-color: #fff;
+            border: 2px solid var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s, border-color 0.3s;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 60px;
+            user-select: none;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card.selected {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .card.matched {
+            transform: scale(1.03);
+            pointer-events: none;
+        }
+        
+        .card.shake {
+            animation: shake 0.5s;
+            background-color: var(--danger-color);
+            color: white;
+            border-color: var(--danger-color);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.2s, transform 0.2s;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        .btn-success:hover {
+            background-color: #218838;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        .btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            flex-grow: 1;
+            max-width: 200px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            background-color: #e9ecef;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-bar-fill {
+            height: 10px;
+            width: 0%;
+            background-color: var(--success-color);
+            transition: width 0.5s;
+        }
+
+        .context-sentence {
+            font-size: 1.2rem;
+            margin: 25px 0;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .context-sentence input {
+            border: none;
+            border-bottom: 2px solid var(--secondary-color);
+            font-size: 1.1rem;
+            font-family: var(--font-family);
+            text-align: center;
+            width: 120px;
+            margin: 0 5px;
+        }
+        .context-sentence input:focus {
+            outline: none;
+            border-bottom-color: var(--primary-color);
+        }
+        
+        #emoji-bank {
+            background-color: #e9ecef;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .draggable-emoji {
+            font-size: 2rem;
+            cursor: grab;
+            padding: 5px;
+            border-radius: var(--border-radius);
+            background-color: white;
+            transition: transform 0.2s;
+            user-select: none;
+        }
+        
+        .draggable-emoji:hover {
+            transform: scale(1.1);
+        }
+        
+        .dragging {
+            opacity: 0.5;
+        }
+
+        #final-challenge-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 768px) {
+            #final-challenge-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .final-challenge-item {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .final-challenge-item .sport-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            min-width: 90px;
+            text-align: left;
+        }
+
+        .final-challenge-item .emoji {
+            font-size: 1.5rem;
+        }
+        
+        .drop-zone {
+            flex-grow: 1;
+            border: 2px dashed var(--secondary-color);
+            border-radius: var(--border-radius);
+            min-height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        
+        .drop-zone.drag-over {
+            background-color: #dbeafe;
+            border-color: var(--primary-color);
+        }
+
+        #study-guide {
+            text-align: left;
+            margin-top: 25px;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: var(--border-radius);
+            background-color: #f8f9fa;
+        }
+
+        #study-guide h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin-top: 20px;
+        }
+        
+        #study-guide table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+        
+        #study-guide th, #study-guide td {
+            padding: 12px;
+            border-bottom: 1px solid #dee2e6;
+            text-align: left;
+            vertical-align: middle;
+        }
+        
+        #study-guide th {
+            background-color: #e9ecef;
+        }
+
+        #study-guide .vocabulary-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        #study-guide ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        #study-guide li {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .print-btn {
+            float: right;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+                background-color: white;
+            }
+            .lesson-container {
+                box-shadow: none;
+                padding: 0;
+            }
+            .step, .progress-bar, .btn {
+                display: none !important;
+            }
+            #final-screen, #study-guide {
+                display: block !important;
+            }
+            .print-btn {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="lesson-container">
+    <div id="intro">
+        <h1>Lección Guiada: Los Deportes</h1>
+        <p class="step-subtitle">Completa los 5 pasos para dominar el vocabulario (Español B - 7º Grado)</p>
+    </div>
+
+    <div id="step1" class="step">
+        <h2>Paso 1: Familiarización del Vocabulario</h2>
+        <p>Para empezar, relaciona cada emoji con su deporte. ¡Encuentra los 8 pares para continuar!</p>
+        <div id="matching-grid-1" class="matching-grid"></div>
+        <button id="restart-step1" class="btn btn-secondary">Jugar de Nuevo</button>
+        <span id="timer-step1">Tiempo: 00:00</span>
+        <button id="next-step1" class="btn btn-success" style="display: none;">¡Genial! Ir al Paso 2</button>
+    </div>
+
+    <div id="step2" class="step">
+        <h2>Paso 2: Aprende el Código Secreto</h2>
+        <p>Ahora, aprende el significado de cada emoji. Empareja cada emoji con su palabra. ¡Debes completar las 3 categorías para avanzar!</p>
+        <div class="category-tabs">
+            <button id="tab-body" class="btn tab">Partes del Cuerpo</button>
+            <button id="tab-adjectives" class="btn tab">Adjetivos y Acciones</button>
+            <button id="tab-equipment" class="btn tab">Equipamiento y Lugar</button>
+        </div>
+        <div id="matching-grid-2" class="matching-grid"></div>
+        <button id="next-step2" class="btn btn-success" style="display: none;">¡Código aprendido! Ir al Paso 3</button>
+    </div>
+
+    <div id="step3" class="step">
+        <h2>Paso 3: Reconocimiento del Deporte</h2>
+        <p>¡Usa el código que aprendiste! Selecciona el deporte correcto de la lista. ¡Debes acertarlos todos para avanzar!</p>
+        <div id="recognition-challenge"></div>
+        <button id="check-step3" class="btn">Comprobar</button>
+        <button id="next-step3" class="btn btn-success" style="display: none;">¡Perfecto! Ir al Paso 4</button>
+    </div>
+
+    <div id="step4" class="step">
+        <h2>Paso 4: Usa el Código en Contexto</h2>
+        <p>Lee las frases y rellena los huecos con la palabra correcta. ¡Usa el emoji como pista!</p>
+        <div id="context-challenges"></div>
+        <button id="check-step4" class="btn">Comprobar</button>
+        <button id="next-step4" class="btn btn-success" style="display: none;">¡Excelente! Ir al Desafío Final</button>
+    </div>
+
+    <div id="step5" class="step">
+        <h2>Paso 5: Análisis y Desafío Final</h2>
+        <p>¡Último esfuerzo! Arrastra el emoji correcto desde el banco para completar cada fórmula.</p>
+        <div id="emoji-bank"></div>
+        <div id="final-challenge-container"></div>
+        <button id="check-step5" class="btn">Comprobar</button>
+        <button id="finish-lesson" class="btn btn-success" style="display: none;">¡Finalizar Lección!</button>
+    </div>
+
+    <div id="final-screen" class="step">
+        <h2>¡MISIÓN CUMPLIDA!</h2>
+        <p>Has completado con éxito toda la lección interactiva sobre los deportes. ¡Gran trabajo!</p>
+        <button id="restart-lesson" class="btn">Volver a Empezar la Lección</button>
+        <button id="show-study-guide" class="btn btn-secondary">Ver Guía de Estudio</button>
+        
+        <div id="study-guide" style="display: none;"></div>
+    </div>
+
+    <div class="progress-bar">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const steps = document.querySelectorAll('.step');
+    const progressBarFill = document.getElementById('progress-bar-fill');
+    let currentStep = 0;
+
+    const data = {
+        sports: [
+            { emoji: '⚽', name: 'Fútbol' }, { emoji: '🏀', name: 'Baloncesto' },
+            { emoji: '🎾', name: 'Tenis' }, { emoji: '🏊', name: 'Natación' },
+            { emoji: '🥊', name: 'Boxeo' }, { emoji: '♟️', name: 'Ajedrez' },
+            { emoji: '🏸', name: 'Bádminton' }, { emoji: '⚾', name: 'Béisbol' }
+        ],
+        secretCode: {
+            body: [
+                { emoji: '🧠', word: 'mente' }, { emoji: '💪', word: 'brazos' },
+                { emoji: '🦵', word: 'piernas' }, { emoji: '🧍', word: 'cuerpo' }
+            ],
+            adjectives: [
+                { emoji: '🤔', word: 'inteligente' }, { emoji: '🔥', word: 'intenso' },
+                { emoji: '💨', word: 'rápido' }, { emoji: '🤝', word: 'equipo' }
+            ],
+            equipment: [
+                { emoji: '🌊', word: 'agua' }, { emoji: '🏸', word: 'raqueta' },
+                { emoji: '🥊', word: 'guantes' }, { emoji: '🏏', word: 'bate' }
+            ]
+        },
+        recognition: [
+            { formula: ['🤝', '+', '🦵'], answer: 'Fútbol' }, { formula: ['🤔', '+', '🧠'], answer: 'Ajedrez' },
+            { formula: ['🔥', '+', '💪'], answer: 'Boxeo' }, { formula: ['🧍', '+', '🌊'], answer: 'Natación' }
+        ],
+        context: [
+            { sentence: ['El fútbol es un deporte de ', ' 🤝', '. Usamos las ', ' 🦵', ' para jugar.'], answers: ['equipo', 'piernas'] },
+            { sentence: ['El ajedrez es un juego ', ' 🤔', '. Se juega con la ', ' 🧠', '.'], answers: ['inteligente', 'mente'] },
+            { sentence: ['El boxeo es ', ' 🔥', '. Usas los ', ' 💪', ' y ', ' 🥊', '.'], answers: ['intenso', 'brazos', 'guantes'] },
+            { sentence: ['En la ', ' 🏊', ', usas tu ', ' 🧍', ' en el ', ' 🌊', '.'], answers: ['natación', 'cuerpo', 'agua'] },
+            { sentence: ['El bádminton es ', ' 💨', ' y necesitas una ', ' 🏸', '.'], answers: ['rápido', 'raqueta'] }
+        ],
+        finalChallenge: [
+            { sport: 'Tenis', formula: ['💪', '🎾'], answer: '🏸', description: 'Se juega con una <strong>raqueta</strong> (🏸) y una pelota (🎾). Requiere <strong>brazos</strong> (💪) fuertes.' },
+            { sport: 'Fútbol', formula: ['🤝', '⚽'], answer: '🦵', description: 'Deporte de <strong>equipo</strong> (🤝) que se juega con las <strong>piernas</strong> (🦵) y un balón (⚽).' },
+            { sport: 'Ajedrez', formula: ['🤔', '♟️'], answer: '🧠', description: 'Juego de mesa <strong>inteligente</strong> (🤔) que se juega con la <strong>mente</strong> (🧠) y fichas (♟️).' },
+            { sport: 'Natación', formula: ['🧍', '🌊'], answer: '🏊', description: 'Consiste en mover el <strong>cuerpo</strong> (🧍) a través del <strong>agua</strong> (🌊).' },
+            { sport: 'Baloncesto', formula: ['💪', '🏀'], answer: '🤝', description: 'Deporte de <strong>equipo</strong> (🤝) donde se usan los <strong>brazos</strong> (💪) para encestar un balón (🏀).' },
+            { sport: 'Béisbol', formula: ['🏏', '⚾'], answer: '💪', description: 'Se juega con un <strong>bate</strong> (🏏) y una pelota (⚾). Requiere <strong>brazos</strong> (💪) para lanzar y batear.' },
+            { sport: 'Boxeo', formula: ['💪', '🔥'], answer: '🥊', description: 'Deporte <strong>intenso</strong> (🔥) que se practica con <strong>guantes</strong> (🥊) y los <strong>brazos</strong> (💪).' },
+            { sport: 'Bádminton', formula: ['💪', '💨'], answer: '🏸', description: 'Deporte <strong>rápido</strong> (💨) que usa <strong>brazos</strong> (💪) y una <strong>raqueta</strong> (🏸).' }
+        ]
+    };
+
+    function showStep(stepIndex) {
+        document.getElementById('intro').style.display = 'none';
+        steps.forEach((step, index) => {
+            step.classList.toggle('active', index === stepIndex);
+        });
+        currentStep = stepIndex;
+        updateProgressBar();
+    }
+
+    function updateProgressBar() {
+        const totalStepsForProgress = steps.length - 1;
+        const progress = (currentStep / totalStepsForProgress) * 100;
+        progressBarFill.style.width = `${progress}%`;
+    }
+
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function initMatchingGame(containerId, items, onComplete) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        const cardsData = items.flatMap(item => [{ type: 'emoji', value: item.emoji, match: item.name || item.word }, { type: 'text', value: item.name || item.word, match: item.name || item.word }]);
+        shuffle(cardsData);
+        cardsData.forEach(data => {
+            const card = document.createElement('div');
+            card.classList.add('card');
+            card.textContent = data.value;
+            card.dataset.match = data.match;
+            card.dataset.value = data.value;
+            container.appendChild(card);
+        });
+        let selectedCards = [], matchedPairs = 0, processing = false;
+        const pairColors = ['#e9d5ff', '#dcfce7', '#fef9c3', '#fce7f3', '#dbeafe', '#ffedd5', '#cffafe', '#fee2e2'];
+        const pairBorderColors = ['#9333ea', '#22c55e', '#eab308', '#db2777', '#2563eb', '#f97316', '#06b6d4', '#ef4444'];
+        let colorIndex = 0;
+        const handleCardClick = (e) => {
+            if (processing || !e.target.classList.contains('card') || e.target.classList.contains('matched') || e.target.classList.contains('selected')) return;
+            const clickedCard = e.target;
+            clickedCard.classList.add('selected');
+            selectedCards.push(clickedCard);
+            if (selectedCards.length === 2) {
+                processing = true;
+                const [card1, card2] = selectedCards;
+                if (card1.dataset.match === card2.dataset.match) {
+                    const currentColor = pairColors[colorIndex], currentBorderColor = pairBorderColors[colorIndex];
+                    [card1, card2].forEach(card => { card.classList.add('matched'); card.style.backgroundColor = currentColor; card.style.borderColor = currentBorderColor; card.style.color = currentBorderColor; });
+                    colorIndex = (colorIndex + 1) % pairColors.length;
+                    [card1, card2].forEach(card => card.classList.remove('selected'));
+                    matchedPairs++; selectedCards = []; processing = false;
+                    if (matchedPairs === items.length) onComplete();
+                } else {
+                    [card1, card2].forEach(card => card.classList.add('shake'));
+                    setTimeout(() => { [card1, card2].forEach(card => card.classList.remove('selected', 'shake')); selectedCards = []; processing = false; }, 800);
+                }
+            }
+        };
+        container.addEventListener('click', handleCardClick);
+        return () => container.removeEventListener('click', handleCardClick);
+    }
+    
+    function initStep1() {
+        const nextBtn = document.getElementById('next-step1'), restartBtn = document.getElementById('restart-step1'), timerEl = document.getElementById('timer-step1');
+        let timerInterval, cleanup;
+        function start() {
+            nextBtn.style.display = 'none';
+            if (timerInterval) clearInterval(timerInterval);
+            let seconds = 0;
+            timerEl.textContent = `Tiempo: 00:00`;
+            timerInterval = setInterval(() => { seconds++; const mins = String(Math.floor(seconds / 60)).padStart(2, '0'), secs = String(seconds % 60).padStart(2, '0'); timerEl.textContent = `Tiempo: ${mins}:${secs}`; }, 1000);
+            if (cleanup) cleanup();
+            cleanup = initMatchingGame('matching-grid-1', data.sports, () => { clearInterval(timerInterval); setTimeout(() => nextBtn.style.display = 'inline-block', 500); });
+        }
+        restartBtn.addEventListener('click', start);
+        nextBtn.addEventListener('click', () => showStep(1));
+        start();
+    }
+
+    function initStep2() {
+        const tabs = { body: document.getElementById('tab-body'), adjectives: document.getElementById('tab-adjectives'), equipment: document.getElementById('tab-equipment') }, nextBtn = document.getElementById('next-step2');
+        let completedCategories = new Set(), cleanup;
+        function loadCategory(category) {
+            Object.values(tabs).forEach(tab => tab.classList.remove('btn-success'));
+            if (!tabs[category].disabled) tabs[category].classList.add('btn-success');
+            if (cleanup) cleanup();
+            cleanup = initMatchingGame('matching-grid-2', data.secretCode[category], () => {
+                completedCategories.add(category);
+                tabs[category].disabled = true;
+                tabs[category].classList.remove('btn-success');
+                tabs[category].style.backgroundColor = '#6c757d';
+                if (completedCategories.size === 3) nextBtn.style.display = 'inline-block';
+            });
+        }
+        function reset() {
+            completedCategories = new Set();
+            Object.values(tabs).forEach(tab => { tab.disabled = false; tab.style.backgroundColor = ''; tab.classList.remove('btn-success'); });
+            nextBtn.style.display = 'none';
+            document.getElementById('tab-body').classList.add('btn-success');
+            loadCategory('body');
+        }
+        tabs.body.addEventListener('click', () => loadCategory('body'));
+        tabs.adjectives.addEventListener('click', () => loadCategory('adjectives'));
+        tabs.equipment.addEventListener('click', () => loadCategory('equipment'));
+        nextBtn.addEventListener('click', () => showStep(2));
+        reset();
+    }
+
+    function initStep3() {
+        const container = document.getElementById('recognition-challenge'), checkBtn = document.getElementById('check-step3'), nextBtn = document.getElementById('next-step3');
+        container.innerHTML = '';
+        const allSports = data.sports.map(s => s.name);
+        data.recognition.forEach((challenge, index) => {
+            const div = document.createElement('div');
+            div.style.margin = '20px 0';
+            const formula = document.createElement('span');
+            formula.textContent = `${challenge.formula.join(' ')} = `;
+            formula.style.fontSize = '1.5rem';
+            const select = document.createElement('select');
+            select.id = `rec-select-${index}`;
+            select.style.fontSize = '1.2rem';
+            select.style.padding = '5px';
+            const defaultOption = document.createElement('option');
+            defaultOption.textContent = 'Elige un deporte';
+            defaultOption.value = '';
+            select.appendChild(defaultOption);
+            shuffle([...allSports]).forEach(sport => { const option = document.createElement('option'); option.value = sport; option.textContent = sport; select.appendChild(option); });
+            div.appendChild(formula);
+            div.appendChild(select);
+            container.appendChild(div);
+        });
+        checkBtn.addEventListener('click', () => {
+            let allCorrect = true;
+            data.recognition.forEach((challenge, index) => {
+                const select = document.getElementById(`rec-select-${index}`);
+                if (select.value === challenge.answer) { select.style.border = '2px solid var(--success-color)'; } else { select.style.border = '2px solid var(--danger-color)'; allCorrect = false; }
+            });
+            if (allCorrect) { checkBtn.style.display = 'none'; nextBtn.style.display = 'inline-block'; }
+        });
+        nextBtn.addEventListener('click', () => showStep(3));
+    }
+
+    function initStep4() {
+        const container = document.getElementById('context-challenges'), checkBtn = document.getElementById('check-step4'), nextBtn = document.getElementById('next-step4');
+        container.innerHTML = '';
+        data.context.forEach((item, index) => {
+            const p = document.createElement('p');
+            p.classList.add('context-sentence');
+            let textIndex = 0;
+            item.answers.forEach((answer, i) => {
+                p.appendChild(document.createTextNode(item.sentence[textIndex++]));
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.id = `context-input-${index}-${i}`;
+                input.dataset.answer = answer;
+                p.appendChild(input);
+                p.appendChild(document.createTextNode(item.sentence[textIndex++]));
+            });
+            if (textIndex < item.sentence.length) p.appendChild(document.createTextNode(item.sentence[textIndex]));
+            container.appendChild(p);
+        });
+        checkBtn.addEventListener('click', () => {
+            let allCorrect = true;
+            data.context.forEach((item, index) => {
+                item.answers.forEach((answer, inputIndex) => {
+                    const input = document.getElementById(`context-input-${index}-${inputIndex}`);
+                    if (input.value.trim().toLowerCase() === answer.toLowerCase()) { input.style.borderBottomColor = 'var(--success-color)'; } else { input.style.borderBottomColor = 'var(--danger-color)'; allCorrect = false; }
+                });
+            });
+            if (allCorrect) { checkBtn.style.display = 'none'; nextBtn.style.display = 'inline-block'; }
+        });
+        nextBtn.addEventListener('click', () => showStep(4));
+    }
+
+    function initStep5() {
+        const bankContainer = document.getElementById('emoji-bank');
+        const challengeContainer = document.getElementById('final-challenge-container');
+        const checkBtn = document.getElementById('check-step5');
+        const finishBtn = document.getElementById('finish-lesson');
+        
+        bankContainer.innerHTML = '';
+        challengeContainer.innerHTML = '';
+
+        const answerEmojis = [...new Set(data.finalChallenge.map(c => c.answer))];
+        shuffle(answerEmojis);
+        
+        answerEmojis.forEach(emoji => {
+            const div = document.createElement('div');
+            div.className = 'draggable-emoji';
+            div.textContent = emoji;
+            div.draggable = true;
+            bankContainer.appendChild(div);
+        });
+
+        data.finalChallenge.forEach((challenge, index) => {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'final-challenge-item';
+            itemDiv.innerHTML = `<span class="sport-name">${challenge.sport} =</span><span class="emoji">${challenge.formula[0]}</span><span>+</span><span class="emoji">${challenge.formula[1]}</span><span>+</span>`;
+            const dropZone = document.createElement('div');
+            dropZone.className = 'drop-zone';
+            dropZone.id = `drop-zone-${index}`;
+            dropZone.dataset.answer = challenge.answer;
+            dropZone.textContent = '?';
+            itemDiv.appendChild(dropZone);
+            challengeContainer.appendChild(itemDiv);
+        });
+
+        const draggables = document.querySelectorAll('.draggable-emoji');
+        const dropZones = document.querySelectorAll('.drop-zone');
+
+        draggables.forEach(draggable => {
+            draggable.addEventListener('dragstart', e => {
+                e.dataTransfer.setData('text/plain', draggable.textContent);
+            });
+        });
+
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+            zone.addEventListener('dragleave', () => { zone.classList.remove('drag-over'); });
+            zone.addEventListener('drop', e => {
+                e.preventDefault();
+                zone.classList.remove('drag-over');
+                const draggedEmoji = e.dataTransfer.getData('text/plain');
+                if (draggedEmoji) {
+                    zone.textContent = draggedEmoji;
+                    zone.dataset.droppedValue = draggedEmoji;
+                }
+            });
+        });
+        
+        checkBtn.addEventListener('click', () => {
+            let allCorrect = true;
+            dropZones.forEach(zone => {
+                if (zone.dataset.droppedValue === zone.dataset.answer) {
+                    zone.style.borderColor = 'var(--success-color)';
+                    zone.style.backgroundColor = '#d4edda';
+                } else {
+                    zone.style.borderColor = 'var(--danger-color)';
+                    zone.style.backgroundColor = '#f8d7da';
+                    allCorrect = false;
+                }
+            });
+             if (allCorrect) {
+                checkBtn.style.display = 'none';
+                finishBtn.style.display = 'inline-block';
+            }
+        });
+        finishBtn.addEventListener('click', () => showStep(5));
+    }
+
+    function generateStudyGuide() {
+        const container = document.getElementById('study-guide');
+        
+        let html = `
+            <button class="btn btn-secondary print-btn" onclick="window.print()">🖨️ Imprimir</button>
+            <h3>Fórmulas y Descripciones</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Deporte</th>
+                        <th>Fórmula Completa</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        data.finalChallenge.forEach(c => {
+            html += `
+                <tr>
+                    <td><strong>${c.sport}</strong></td>
+                    <td>${c.formula[0]} + ${c.formula[1]} + ${c.answer}</td>
+                    <td>${c.description}</td>
+                </tr>
+            `;
+        });
+
+        html += `
+                </tbody>
+            </table>
+            <h3>El Código Secreto (Vocabulario)</h3>
+            <div class="vocabulary-section">
+        `;
+
+        const categoryTitles = {
+            body: 'Partes del Cuerpo',
+            adjectives: 'Adjetivos y Acciones',
+            equipment: 'Equipamiento y Lugar'
+        };
+
+        for (const category in data.secretCode) {
+            html += `<div><h4>${categoryTitles[category]}</h4><ul>`;
+            data.secretCode[category].forEach(item => {
+                html += `<li>${item.emoji} = ${item.word}</li>`;
+            });
+            html += `</ul></div>`;
+        }
+
+        html += `</div>`;
+        container.innerHTML = html;
+    }
+
+    function initFinalScreen() {
+        const guideContainer = document.getElementById('study-guide');
+        const showGuideBtn = document.getElementById('show-study-guide');
+        
+        document.getElementById('restart-lesson').addEventListener('click', () => location.reload());
+        
+        showGuideBtn.addEventListener('click', () => {
+            const isVisible = guideContainer.style.display === 'block';
+            guideContainer.style.display = isVisible ? 'none' : 'block';
+            showGuideBtn.textContent = isVisible ? 'Ocultar Guía' : 'Ver Guía de Estudio';
+        });
+    }
+
+    function init() {
+        initStep1();
+        initStep2();
+        initStep3();
+        initStep4();
+        initStep5();
+        initFinalScreen();
+        generateStudyGuide();
+        showStep(0);
+    }
+    
+    init();
+});
+</script>
+
+</body>
+</html>
